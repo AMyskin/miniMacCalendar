@@ -48,6 +48,13 @@ final class SettingsViewModel {
         }
     }
 
+    var selectTodayOnLaunch: Bool {
+        didSet {
+            guard selectTodayOnLaunch != oldValue else { return }
+            store.selectTodayOnLaunch = selectTodayOnLaunch
+        }
+    }
+
     init(store: SettingsStore) {
         self.store = store
         preset = store.preset
@@ -56,6 +63,7 @@ final class SettingsViewModel {
         hourCycle = store.hourCycle
         localePreference = store.localePreference
         showWeekNumbers = store.showWeekNumbers
+        selectTodayOnLaunch = store.selectTodayOnLaunch
     }
 
     var usesCustomFormat: Bool {

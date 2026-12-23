@@ -47,6 +47,7 @@ struct SettingsView: View {
 
             settingGroup("Календарь") {
                 Toggle("Номер недели", isOn: $model.showWeekNumbers)
+                Toggle("При запуске выбирать сегодня", isOn: $model.selectTodayOnLaunch)
             }
 
             settingGroup("Локаль") {

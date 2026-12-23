@@ -40,6 +40,30 @@ enum FormatLocalePreference: String, CaseIterable, Identifiable, Codable {
     case system
     case russian
     case english
+    case englishUK = "en_GB"
+    case german = "de_DE"
+    case french = "fr_FR"
+    case spanish = "es_ES"
+    case italian = "it_IT"
+    case portugueseBrazil = "pt_BR"
+    case polish = "pl_PL"
+    case ukrainian = "uk_UA"
+    case kazakh = "kk_KZ"
+    case turkish = "tr_TR"
+    case japanese = "ja_JP"
+    case korean = "ko_KR"
+    case chineseSimplified = "zh_CN"
+    case chineseTraditional = "zh_TW"
+    case hebrew = "he_IL"
+    case hindi = "hi_IN"
+    case dutch = "nl_NL"
+    case swedish = "sv_SE"
+    case czech = "cs_CZ"
+    case greek = "el_GR"
+    case hungarian = "hu_HU"
+    case romanian = "ro_RO"
+    case vietnamese = "vi_VN"
+    case indonesian = "id_ID"
 
     var id: String { rawValue }
 
@@ -47,7 +71,31 @@ enum FormatLocalePreference: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .system: "Система"
         case .russian: "Русский"
-        case .english: "English"
+        case .english: "English (US)"
+        case .englishUK: "English (UK)"
+        case .german: "Deutsch"
+        case .french: "Français"
+        case .spanish: "Español"
+        case .italian: "Italiano"
+        case .portugueseBrazil: "Português (Brasil)"
+        case .polish: "Polski"
+        case .ukrainian: "Українська"
+        case .kazakh: "Қазақша"
+        case .turkish: "Türkçe"
+        case .japanese: "日本語"
+        case .korean: "한국어"
+        case .chineseSimplified: "简体中文"
+        case .chineseTraditional: "繁體中文"
+        case .hebrew: "עברית"
+        case .hindi: "हिन्दी"
+        case .dutch: "Nederlands"
+        case .swedish: "Svenska"
+        case .czech: "Čeština"
+        case .greek: "Ελληνικά"
+        case .hungarian: "Magyar"
+        case .romanian: "Română"
+        case .vietnamese: "Tiếng Việt"
+        case .indonesian: "Bahasa Indonesia"
         }
     }
 
@@ -56,6 +104,7 @@ enum FormatLocalePreference: String, CaseIterable, Identifiable, Codable {
         case .system: .autoupdatingCurrent
         case .russian: Locale(identifier: "ru_RU")
         case .english: Locale(identifier: "en_US")
+        default: Locale(identifier: rawValue)
         }
     }
 }

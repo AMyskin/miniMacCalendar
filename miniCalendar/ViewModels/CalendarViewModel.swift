@@ -181,16 +181,12 @@ final class CalendarViewModel {
             var calendar = Calendar.current
             calendar.locale = .autoupdatingCurrent
             return calendar
-        case .russian:
+        default:
+            let locale = settings.localePreference.locale
             var calendar = Calendar(identifier: .gregorian)
-            calendar.locale = Locale(identifier: "ru_RU")
-            calendar.firstWeekday = 2
-            calendar.minimumDaysInFirstWeek = 4
-            return calendar
-        case .english:
-            var calendar = Calendar(identifier: .gregorian)
-            calendar.locale = Locale(identifier: "en_US")
-            calendar.firstWeekday = 1
+            calendar.locale = locale
+            calendar.firstWeekday = locale.calendar.firstWeekday
+            calendar.minimumDaysInFirstWeek = locale.calendar.minimumDaysInFirstWeek
             return calendar
         }
     }

@@ -49,8 +49,8 @@ struct SettingsView: View {
                 Toggle("Номер недели", isOn: $model.showWeekNumbers)
             }
 
-            settingGroup("Язык") {
-                Picker("Язык", selection: $model.localePreference) {
+            settingGroup("Локаль") {
+                Picker("Локаль", selection: $model.localePreference) {
                     ForEach(FormatLocalePreference.allCases) { preference in
                         Text(preference.title).tag(preference)
                     }
@@ -58,6 +58,10 @@ struct SettingsView: View {
                 .labelsHidden()
                 .pickerStyle(.menu)
                 .frame(maxWidth: .infinity, alignment: .leading)
+
+                Text("Язык дат и первый день недели.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             Divider()

@@ -10,6 +10,7 @@ final class SettingsStore {
         static let hourCycle = "clockHourCycle"
         static let locale = "clockLocalePreference"
         static let showWeekNumbers = "calendarShowWeekNumbers"
+        static let selectTodayOnLaunch = "calendarSelectTodayOnLaunch"
     }
 
     private let defaults: UserDefaults
@@ -37,6 +38,10 @@ final class SettingsStore {
     }
 
     var showWeekNumbers: Bool {
+        didSet { persistAndNotify() }
+    }
+
+    var selectTodayOnLaunch: Bool {
         didSet { persistAndNotify() }
     }
 
@@ -79,6 +84,12 @@ final class SettingsStore {
         } else {
             showWeekNumbers = defaults.bool(forKey: Key.showWeekNumbers)
         }
+
+        if defaults.object(forKey: Key.selectTodayOnLaunch) == nil {
+            selectTodayOnLaunch = true
+        } else {
+            selectTodayOnLaunch = defaults.bool(forKey: Key.selectTodayOnLaunch)
+        }
         isLoaded = true
     }
 
@@ -90,6 +101,7 @@ final class SettingsStore {
         defaults.set(hourCycle.rawValue, forKey: Key.hourCycle)
         defaults.set(localePreference.rawValue, forKey: Key.locale)
         defaults.set(showWeekNumbers, forKey: Key.showWeekNumbers)
+        defaults.set(selectTodayOnLaunch, forKey: Key.selectTodayOnLaunch)
         onChange?()
     }
 }

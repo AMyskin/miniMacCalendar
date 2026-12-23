@@ -15,7 +15,7 @@ final class CalendarViewModel {
         let startOfToday = calendar.startOfDay(for: now)
         today = startOfToday
         displayedMonth = Self.monthStart(for: startOfToday, calendar: calendar)
-        selectedDate = startOfToday
+        selectedDate = settings.selectTodayOnLaunch ? startOfToday : nil
     }
 
     var calendar: Calendar {
